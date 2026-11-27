@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шпаргалка специалиста ВЦ</title>
+<style>
+  :root {
+    --blue: #2B95CA;
+    --blue-dark: #1F7BA8;
+    --yellow: #FFD700;
+    --black: #2D2D2C;
+    --white: #FFFFFF;
+    --grey: #F4F4F4;
+    --red: #E5484D;
+    --red-bg: #FFF2F2;
+    --green: #22A964;
+    --green-bg: #E9F7EF;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background-color: var(--grey);
+    font-family: 'YS Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-size: 26px;
+    margin: 0 0 8px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .header p {
+    color: #666;
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .accordion-item {
+    background: var(--white);
+    border-radius: 0; /* Убрали скругление */
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    overflow: hidden;
+    border: 1px solid #E5E5E5;
+    transition: all 0.3s ease;
+  }
+
+  .accordion-header {
+    background: var(--white);
+    padding: 18px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .accordion-header:hover { background: #FAFAFA; }
+  
+  .accordion-header.active {
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  .accordion-icon {
+    font-size: 20px;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+  }
+  .accordion-header.active .accordion-icon {
+    transform: rotate(45deg);
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 24px;
+    background: var(--white);
+  }
+  .accordion-content-inner {
+    padding: 20px 0;
+    border-top: 1px solid #EEE;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bad-example, .good-example, .lifehack {
+    padding: 14px 18px;
+    border-radius: 0; /* Убрали скругление */
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  
+  .bad-example { background: var(--red-bg); border-left: 4px solid var(--red); }
+  .good-example { background: var(--green-bg); border-left: 4px solid var(--green); }
+  .lifehack { background: #F0F7FF; border-left: 4px solid var(--blue); }
+
+  .bad-example strong, .good-example strong, .lifehack strong {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+  .bad-example strong { color: var(--red); }
+  .good-example strong { color: var(--green); }
+  .lifehack strong { color: var(--blue-dark); }
+
+  .btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 30px auto 10px;
+    padding: 14px 24px;
+    background: var(--yellow);
+    color: var(--black);
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid var(--black);
+    border-radius: 0; /* Убрали скругление кнопки */
+    cursor: pointer;
+    box-shadow: 4px 4px 0px var(--black);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--black);
+  }
+
+  /* Модальное окно */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-content {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 0; /* Убрали скругление */
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .modal-content p { margin: 0 0 20px; font-size: 16px; font-weight: 600; }
+  .modal-btn { margin: 0 auto; box-shadow: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Шпаргалка специалиста ВЦ</h1>
+    <p>Твои главные фразы для решения конфликтов</p>
+  </div>
+
+  <!-- 1 -->
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <span>💰 Деньги и штрафы</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <div class="accordion-content-inner">
+        <div class="bad-example">
+          <strong>❌ Как НЕ надо:</strong>
+          «В соответствии с офертой, система автоматически рассчитала штраф. Вам нужно было внимательнее относиться к имуществу».
+        </div>
+        <div class="good-example">
+          <strong>✅ Как надо:</strong>
+          «Понимаю, почему вы расстроены. Производитель поставляет багажник единым комплектом, поэтому мы не можем заменить только одну дугу. Стоимость берется за всю деталь. В будущем обязательно фотографируйте байк перед арендой».
+        </div>
+        <div class="lifehack">
+          <strong>💡 Лайфхак:</strong>
+          Задолженность по аренде проверяй во <b>Fleet</b>, а новые штрафы оформляются строго через <b>Яндекс.Форму</b> (они появятся в приложении Про через 10 минут).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <span>🔋 Техника и АКБ</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <div class="accordion-content-inner">
+        <div class="bad-example">
+          <strong>❌ Как НЕ надо:</strong>
+          «Шкафы не могут съесть батарею, вы неправильно её вставили. Ждите механика. Так работает система».
+        </div>
+        <div class="good-example">
+          <strong>✅ Как надо:</strong>
+          «Понимаю, на смене без батареи тяжело. Давайте я проверю статус шкафа в системе. Назовите ваш ID и номер шкафа — если ячейка застряла, мы откроем её удаленно».
+        </div>
+        <div class="lifehack">
+          <strong>💡 Лайфхак:</strong>
+          Если курьер требует заменить исправный байк (неудобное сиденье, дырка в зеркале), вежливо откажи: байк прошел ТО и безопасен. Замена возможна только при технической неисправности.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <span>📜 Правила и форс-мажоры</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <div class="accordion-content-inner">
+        <div class="bad-example">
+          <strong>❌ Как НЕ надо:</strong>
+          «Вы самозанятый, больничный на вас не распространяется. Нужно было читать оферту».
+        </div>
+        <div class="good-example">
+          <strong>✅ Как надо:</strong>
+          «Сочувствую, что вы переболели. По правилам, аренда приостанавливается только при наличии официальной справки. Давайте я подскажу, как прикрепить документ в системе, чтобы мы сделали пересчет».
+        </div>
+        <div class="lifehack">
+          <strong>💡 Лайфхак:</strong>
+          Если изъяли байк за долг, не перекладывай ответственность на СБ. Объясни причину изъятия и предложи проверить баланс для скорейшего возврата транспорта.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <span>😡 Агрессия и жалобы</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <div class="accordion-content-inner">
+        <div class="bad-example">
+          <strong>❌ Как НЕ надо:</strong>
+          «Не нужно на меня кричать! Я вам не грубил. Это не наша зона ответственности».
+        </div>
+        <div class="good-example">
+          <strong>✅ Как надо:</strong>
+          «Данил, я вижу, что вы на взводе, и понимаю ваше раздражение. Но я хочу вам помочь, поэтому давайте общаться без оскорблений. Что случилось?» <!-- Имя заменено -->
+        </div>
+        <div class="lifehack">
+          <strong>💡 Лайфхак:</strong>
+          Никогда не давай пустых обещаний (например, «я попробую отменить штраф»). Если не можешь выполнить — честно скажи, но предложи легальную альтернативу (проверить сбой геолокации, оформить заявку на пересмотр).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" id="downloadBtn">Скачать шпаргалку</button>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <p>Шпаргалка скачана! Открой файл, чтобы сохранить её навсегда.</p>
+    <button class="btn modal-btn" onclick="document.getElementById('modal').style.display='none'">Отлично</button>
+  </div>
+</div>
+
+<script>
+  // Логика аккордеона
+  const headers = document.querySelectorAll('.accordion-header');
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isActive = header.classList.contains('active');
+
+      // Закрыть все остальные
+      document.querySelectorAll('.accordion-header').forEach(h => {
+        h.classList.remove('active');
+        h.nextElementSibling.style.maxHeight = null;
+      });
+
+      // Открыть текущий
+      if (!isActive) {
+        header.classList.add('active');
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    });
+  });
+
+  // Логика скачивания (формируем красивый doc)
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const html = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="utf-8"><title>Шпаргалка</title>
+      <style>body{font-family:Arial,sans-serif;color:#333;} h1{color:#2B95CA;} h2{color:#FFD700;background:#333;padding:5px;} .bad{color:#E5484D;} .good{color:#22A964;}</style>
+      </head><body>
+      <h1>Шпаргалка специалиста ВЦ</h1>
+      <h2>Деньги и штрафы</h2>
+      <p><span class="bad">❌ Как НЕ надо:</span> «В соответствии с офертой, система автоматически рассчитала штраф».</p>
+      <p><span class="good">✅ Как надо:</span> «Понимаю ваше расстройство. Багажник поставляется единым комплектом, поэтому штраф за всю деталь. В будущем делайте фотофиксацию байка».</p>
+      <h2>Техника и АКБ</h2>
+      <p><span class="bad">❌ Как НЕ надо:</span> «Вы неправильно вставили батарею, ждите механика».</p>
+      <p><span class="good">✅ Как надо:</span> «Понимаю, на смене без батареи тяжело. Назовите ID и номер шкафа — я проверю статус ячейки и открою её удаленно».</p>
+      <h2>Правила и форс-мажоры</h2>
+      <p><span class="bad">❌ Как НЕ надо:</span> «Вы самозанятый, больничный на вас не распространяется».</p>
+      <p><span class="good">✅ Как надо:</span> «Сочувствую, что вы переболели. Аренда приостанавливается при наличии справки. Давайте я подскажу, как прикрепить документ для пересчета».</p>
+      <h2>Агрессия и жалобы</h2>
+      <p><span class="bad">❌ Как НЕ надо:</span> «Не нужно на меня кричать!»</p>
+      <p><span class="good">✅ Как надо:</span> «Данил, понимаю ваше раздражение. Но я хочу помочь, давайте общаться без оскорблений».</p>
+      </body></html>
+    `;
+    const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Шпаргалка_специалиста_ВЦ.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    
+    document.getElementById('modal').style.display = 'flex';
+  });
+</script>
+</body>
+</html>
