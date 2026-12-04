@@ -28,26 +28,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .container {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .header {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  .header h1 {
-    font-size: 26px;
-    margin: 0 0 8px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  }
-  .header p {
-    color: #666;
-    font-size: 15px;
-    margin: 0;
-  }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 { font-size: 26px; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.5px; }
+  .header p { color: #666; font-size: 15px; margin: 0; }
 
   .accordion-item {
     background: var(--white);
@@ -71,20 +55,10 @@
     transition: background 0.2s;
   }
   .accordion-header:hover { background: #FAFAFA; }
-  
-  .accordion-header.active {
-    background: var(--yellow);
-    color: var(--black);
-  }
+  .accordion-header.active { background: var(--yellow); color: var(--black); }
 
-  .accordion-icon {
-    font-size: 20px;
-    font-weight: bold;
-    transition: transform 0.3s ease;
-  }
-  .accordion-header.active .accordion-icon {
-    transform: rotate(45deg);
-  }
+  .accordion-icon { font-size: 20px; font-weight: bold; transition: transform 0.3s ease; }
+  .accordion-header.active .accordion-icon { transform: rotate(45deg); }
 
   .accordion-content {
     max-height: 0;
@@ -138,10 +112,7 @@
     box-shadow: 4px 4px 0px var(--black);
     transition: transform 0.1s, box-shadow 0.1s;
   }
-  .btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0px var(--black);
-  }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--black); }
 
   .modal {
     display: none;
@@ -173,98 +144,46 @@
     <p>Твои главные фразы для решения конфликтов</p>
   </div>
 
-  <!-- 1 -->
   <div class="accordion-item">
-    <div class="accordion-header">
-      <span>💰 Деньги и штрафы</span>
-      <span class="accordion-icon">+</span>
-    </div>
+    <div class="accordion-header"><span>💰 Деньги и штрафы</span><span class="accordion-icon">+</span></div>
     <div class="accordion-content">
       <div class="accordion-content-inner">
-        <div class="bad-example">
-          <strong>❌ Как НЕ надо:</strong>
-          «В соответствии с офертой, система автоматически рассчитала штраф. Вам нужно было внимательнее относиться к имуществу».
-        </div>
-        <div class="good-example">
-          <strong>✅ Как надо:</strong>
-          «Понимаю, почему вы расстроены. Производитель поставляет багажник единым комплектом, поэтому мы не можем заменить только одну дугу. Стоимость берется за всю деталь. В будущем обязательно фотографируйте байк перед арендой».
-        </div>
-        <div class="lifehack">
-          <strong>💡 Лайфхак:</strong>
-          Задолженность по аренде проверяй во <b>Fleet</b>, а новые штрафы оформляются строго через <b>Яндекс.Форму</b> (они появятся в приложении Про через 10 минут).
-        </div>
+        <div class="bad-example"><strong>❌ Как НЕ надо:</strong> «В соответствии с офертой, система автоматически рассчитала штраф. Вам нужно было внимательнее относиться к имуществу».</div>
+        <div class="good-example"><strong>✅ Как надо:</strong> «Понимаю, почему вы расстроены. Производитель поставляет багажник единым комплектом, поэтому мы не можем заменить только одну дугу. Стоимость берется за всю деталь. В будущем обязательно фотографируйте байк перед арендой».</div>
+        <div class="lifehack"><strong>💡 Лайфхак:</strong> Задолженность по аренде проверяй во <b>Fleet</b>, а новые штрафы оформляются строго через <b>Яндекс.Форму</b> (они появятся в приложении Про через 10 минут).</div>
       </div>
     </div>
   </div>
 
-  <!-- 2 -->
   <div class="accordion-item">
-    <div class="accordion-header">
-      <span>🔋 Техника и АКБ</span>
-      <span class="accordion-icon">+</span>
-    </div>
+    <div class="accordion-header"><span>🔋 Техника и АКБ</span><span class="accordion-icon">+</span></div>
     <div class="accordion-content">
       <div class="accordion-content-inner">
-        <div class="bad-example">
-          <strong>❌ Как НЕ надо:</strong>
-          «Шкафы не могут съесть батарею, вы неправильно её вставили. Ждите механика. Так работает система».
-        </div>
-        <div class="good-example">
-          <strong>✅ Как надо:</strong>
-          «Понимаю, на смене без батареи тяжело. Давайте я проверю статус шкафа в системе. Назовите ваш ID и номер шкафа — если ячейка застряла, мы откроем её удаленно».
-        </div>
-        <div class="lifehack">
-          <strong>💡 Лайфхак:</strong>
-          Если курьер требует заменить исправный байк (неудобное сиденье, дырка в зеркале), вежливо откажи: байк прошел ТО и безопасен. Замена возможна только при технической неисправности.
-        </div>
+        <div class="bad-example"><strong>❌ Как НЕ надо:</strong> «Шкафы не могут съесть батарею, вы неправильно её вставили. Ждите механика. Так работает система».</div>
+        <div class="good-example"><strong>✅ Как надо:</strong> «Понимаю, на смене без батареи тяжело. Давайте я проверю статус шкафа в системе. Назовите ваш ID и номер шкафа — если ячейка застряла, мы откроем её удаленно».</div>
+        <div class="lifehack"><strong>💡 Лайфхак:</strong> Если курьер требует заменить исправный байк (неудобное сиденье, дырка в зеркале), вежливо откажи: байк прошел ТО и безопасен. Замена возможна только при технической неисправности.</div>
       </div>
     </div>
   </div>
 
-  <!-- 3 -->
   <div class="accordion-item">
-    <div class="accordion-header">
-      <span>📜 Правила и форс-мажоры</span>
-      <span class="accordion-icon">+</span>
-    </div>
+    <div class="accordion-header"><span>📜 Правила и форс-мажоры</span><span class="accordion-icon">+</span></div>
     <div class="accordion-content">
       <div class="accordion-content-inner">
-        <div class="bad-example">
-          <strong>❌ Как НЕ надо:</strong>
-          «Вы самозанятый, больничный на вас не распространяется. Нужно было читать оферту».
-        </div>
-        <div class="good-example">
-          <strong>✅ Как надо:</strong>
-          «Сочувствую, что вы переболели. По правилам, аренда приостанавливается только при наличии официальной справки. Давайте я подскажу, как прикрепить документ в системе, чтобы мы сделали пересчет».
-        </div>
-        <div class="lifehack">
-          <strong>💡 Лайфхак:</strong>
-          Если изъяли байк за долг, не перекладывай ответственность на СБ. Объясни причину изъятия и предложи проверить баланс для скорейшего возврата транспорта.
-        </div>
+        <div class="bad-example"><strong>❌ Как НЕ надо:</strong> «Вы самозанятый, больничный на вас не распространяется. Нужно было читать оферту».</div>
+        <div class="good-example"><strong>✅ Как надо:</strong> «Сочувствую, что вы переболели. По правилам, аренда приостанавливается только при наличии официальной справки. Давайте я подскажу, как прикрепить документ в системе, чтобы мы сделали пересчет».</div>
+        <div class="lifehack"><strong>💡 Лайфхак:</strong> Если изъяли байк за долг, не перекладывай ответственность на СБ. Объясни причину изъятия и предложи проверить баланс для скорейшего возврата транспорта.</div>
       </div>
     </div>
   </div>
 
-  <!-- 4 -->
   <div class="accordion-item">
-    <div class="accordion-header">
-      <span>😡 Агрессия и жалобы</span>
-      <span class="accordion-icon">+</span>
-    </div>
+    <div class="accordion-header"><span>😡 Агрессия и жалобы</span><span class="accordion-icon">+</span></div>
     <div class="accordion-content">
       <div class="accordion-content-inner">
-        <div class="bad-example">
-          <strong>❌ Как НЕ надо:</strong>
-          «Не нужно на меня кричать! Я вам не грубил. Это не наша зона ответственности».
-        </div>
-        <div class="good-example">
-          <strong>✅ Как надо:</strong>
-          «Данил, я вижу, что вы на взводе, и понимаю ваше раздражение. Но я хочу вам помочь, поэтому давайте общаться без оскорблений. Что случилось?»
-        </div>
-        <div class="lifehack">
-          <strong>💡 Лайфхак:</strong>
-          Никогда не давай пустых обещаний (например, «я попробую отменить штраф»). Если не можешь выполнить — честно скажи, но предложи легальную альтернативу (проверить сбой геолокации, оформить заявку на пересмотр).
-        </div>
+        <div class="bad-example"><strong>❌ Как НЕ надо:</strong> «Не нужно на меня кричать! Я вам не грубил. Это не наша зона ответственности».</div>
+        <div class="good-example"><strong>✅ Как надо:</strong> «Данил, я вижу, что вы на взводе, и понимаю ваше раздражение. Но я хочу вам помочь, поэтому давайте общаться без оскорблений. Что случилось?»</div>
+        <div class="lifehack"><strong>💡 Лайфхак:</strong> Никогда не давай пустых обещаний (например, «я попробую отменить штраф»). Если не можешь выполнить — честно скажи, но предложи легальную альтернативу (проверить сбой геолокации, оформить заявку на пересмотр).</div>
       </div>
     </div>
   </div>
@@ -272,7 +191,6 @@
   <button class="btn" id="downloadBtn">Скачать шпаргалку</button>
 </div>
 
-<!-- Модальное окно -->
 <div class="modal" id="modal">
   <div class="modal-content">
     <p>Шпаргалка скачана! Открой файл, чтобы сохранить её навсегда.</p>
@@ -287,14 +205,10 @@
     header.addEventListener('click', () => {
       const content = header.nextElementSibling;
       const isActive = header.classList.contains('active');
-
-      // Закрыть все остальные
       document.querySelectorAll('.accordion-header').forEach(h => {
         h.classList.remove('active');
         h.nextElementSibling.style.maxHeight = null;
       });
-
-      // Открыть текущий
       if (!isActive) {
         header.classList.add('active');
         content.style.maxHeight = content.scrollHeight + "px";
@@ -302,9 +216,9 @@
     });
   });
 
-  // Безопасная логика скачивания для iSpring
+  // Безопасное скачивание в новом окне
   document.getElementById('downloadBtn').addEventListener('click', () => {
-    const html = `
+    const htmlContent = `
       <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
       <head><meta charset="utf-8"><title>Шпаргалка</title>
       <style>body{font-family:Arial,sans-serif;color:#333;} h1{color:#2B95CA;} h2{color:#FFD700;background:#333;padding:5px;} .bad{color:#E5484D;} .good{color:#22A964;}</style>
@@ -324,24 +238,24 @@
       <p><span class="good">✅ Как надо:</span> «Данил, понимаю ваше раздражение. Но я хочу помочь, давайте общаться без оскорблений».</p>
       </body></html>
     `;
-    const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
-    const url = URL.createObjectURL(blob);
+
+    // Используем data URI для максимальной совместимости
+    const dataUri = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(htmlContent);
     
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Шпаргалка_специалиста_ВЦ.doc';
-    a.target = '_blank'; // Открывает в новой вкладке/фоне, не ломая iframe
-    a.style.display = 'none';
+    // Пытаемся открыть в новом окне
+    const newWindow = window.open(dataUri, '_blank');
     
-    document.body.appendChild(a);
-    a.click();
-    
-    // Даем браузеру время на скачивание, затем убираем ссылку
-    setTimeout(() => {
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
-    }, 1000);
-    
+    // Запасной вариант: если браузер заблокировал окно, используем невидимый iframe
+    if (!newWindow) {
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = dataUri;
+      document.body.appendChild(iframe);
+      setTimeout(() => {
+        document.body.removeChild(iframe);
+      }, 2000);
+    }
+
     // Показываем модальное окно успеха
     document.getElementById('modal').style.display = 'flex';
   });
