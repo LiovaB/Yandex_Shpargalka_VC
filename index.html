@@ -159,7 +159,7 @@
         </div>
         <div class="lifehack">
           <strong>💡 Лайфхак:</strong>
-          Задолженность по аренде проверяй во <b>Fleet</b>. При просрочке оплаты (даже на пару часов) система может автоматически продлить аренду на новую неделю по полному тарифу — спокойно объясни это и покажи детализацию во Fleet.
+          Задолженность по аренде проверяй во <b>Fleet</b>. Новые штрафы оформляются через специальную <b>Яндекс.Форму</b> (появляются в приложении Про ~через 10 минут). При просрочке оплаты даже на пару часов система может автоматически продлить аренду на новую неделю по полному тарифу — спокойно объясни это и покажи детализацию во Fleet.
         </div>
       </div>
     </div>
@@ -228,7 +228,7 @@
     </div>
   </div>
 
-  <button class="btn" id="downloadBtn">Скачать шпаргалку</button>
+  <button class="btn" id="downloadBtn" type="button">Скачать шпаргалку</button>
 </div>
 
 <div class="modal" id="modal">
@@ -256,19 +256,28 @@
     });
   });
 
-  // Скачивание в формате .doc без закрытия курса
-  document.getElementById('downloadBtn').addEventListener('click', () => {
+  // Безопасное скачивание в Word (.doc) без закрытия курса
+  document.getElementById('downloadBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+
     const htmlContent = `
       <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
       <head><meta charset="utf-8"><title>Шпаргалка специалиста ВЦ</title>
-      <style>body{font-family:Arial,sans-serif;color:#333;} h1{color:#2B95CA;} h2{color:#FFD700;background:#333;padding:5px;} .bad{color:#E5484D;} .good{color:#22A964;} .life{color:#1F7BA8;}</style>
+      <style>
+        body{font-family:Arial,sans-serif;color:#333;line-height:1.5;}
+        h1{color:#2B95CA;}
+        h2{color:#222;background:#FFD700;padding:6px 10px;}
+        .bad{color:#E5484D;font-weight:bold;}
+        .good{color:#22A964;font-weight:bold;}
+        .life{color:#1F7BA8;font-weight:bold;}
+      </style>
       </head><body>
       <h1>Шпаргалка специалиста ВЦ</h1>
 
       <h2>Деньги и штрафы</h2>
       <p><span class="bad">❌ Как НЕ надо:</span> «В соответствии с офертой, система рассчитала штраф. Вам нужно было читать правила».</p>
       <p><span class="good">✅ Как надо:</span> «Если на дуге только царапина — штрафа быть не должно. Есть фото/видео байка до смены? Если дуга погнута по вашей вине, багажник идет единым комплектом, поэтому оплачивается вся деталь. В будущем делайте фотофиксацию».</p>
-      <p><span class="life">💡 Лайфхак:</span> Задолженность по аренде проверяй во Fleet. При просрочке оплаты система может автопродлить аренду на неделю по полному тарифу — объясняй спокойно и показывай детализацию.</p>
+      <p><span class="life">💡 Лайфхак:</span> Задолженность по аренде проверяй во Fleet. Новые штрафы оформляются через Яндекс.Форму (появляются в Про ~через 10 минут). При просрочке оплаты система может автопродлить аренду на неделю по полному тарифу — объясняй спокойно и показывай детализацию.</p>
 
       <h2>Техника и АКБ</h2>
       <p><span class="bad">❌ Как НЕ надо:</span> «Шкафы не могут съесть батарею, вы неправильно вставили. Ждите механика. Живая очередь».</p>
@@ -287,23 +296,75 @@
       </body></html>
     `;
 
-    const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-    const url = URL.createObjectURL(blob);
-    
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Шпаргалка_специалиста_ВЦ.doc';
-    a.target = '_blank';
-    a.style.display = 'none';
-    
-    document.body.appendChild(a);
-    a.click();
-    
-    setTimeout(() => {
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
-    }, 1000);
-    
+    // Создаем Blob именно с MIME-типом Word
+    const blob = new Blob(['\ufeff', htmlContent], {
+      type: 'application/msword;charset=utf-8'
+    });
+    const blobUrl = URL.createObjectURL(blob);
+
+    let downloadStarted = false;
+
+    // Способ 1: открываем пустое новое окно и запускаем скачивание с нужным именем .doc
+    try {
+      const newWin = window.open('', '_blank');
+      if (newWin) {
+        newWin.document.open();
+        newWin.document.write(
+          '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Скачивание...</title></head><body>' +
+          '<script>' +
+          'var a = document.createElement("a");' +
+          'a.href = ' + JSON.stringify(blobUrl) + ';' +
+          'a.download = "Шпаргалка_специалиста_ВЦ.doc";' +
+          'document.body.appendChild(a);' +
+          'a.click();' +
+          'setTimeout(function(){ window.close(); }, 1200);' +
+          '<\/script>' +
+          '</body></html>'
+        );
+        newWin.document.close();
+        downloadStarted = true;
+      }
+    } catch (err) {
+      downloadStarted = false;
+    }
+
+    // Способ 2 (запасной, если всплывающее окно заблокировано):
+    // скачиваем через скрытый iframe, чтобы не перезагружать сам курс
+    if (!downloadStarted) {
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+
+      const iDoc = iframe.contentDocument || iframe.contentWindow.document;
+      iDoc.open();
+      iDoc.write(
+        '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>' +
+        '<a id="dlLink" href="' + blobUrl + '" download="Шпаргалка_специалиста_ВЦ.doc">Скачать</a>' +
+        '</body></html>'
+      );
+      iDoc.close();
+
+      const dlLink = iDoc.getElementById('dlLink');
+      if (dlLink) dlLink.click();
+
+      // Если браузер всё равно игнорирует download в iframe, через 300мс пробуем навигацию скрытого фрейма
+      setTimeout(function() {
+        try {
+          iframe.src = blobUrl;
+        } catch (e) {}
+      }, 300);
+
+      setTimeout(function() {
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+      }, 4000);
+    }
+
+    // Освобождаем память чуть позже
+    setTimeout(function() {
+      URL.revokeObjectURL(blobUrl);
+    }, 15000);
+
+    // Показываем модальное окно успеха, не закрывая курс
     document.getElementById('modal').style.display = 'flex';
   });
 </script>
